@@ -71,9 +71,7 @@ interface NativeRudderStackPlugin {
   reset(): Promise<void>;
   flush(): Promise<void>;
   putDeviceToken(options: DeviceTokenCallOptions): Promise<void>;
-  setAdvertisingId(options: AdvertisingIdCallOptions): Promise<void>;
   putAdvertisingId(options: AdvertisingIdCallOptions): Promise<void>;
-  setAnonymousId(options: AnonymousIdCallOptions): Promise<void>;
   putAnonymousId(options: AnonymousIdCallOptions): Promise<void>;
   optOut(options: OptOutCallOptions): Promise<void>;
   getPluginVersion(): Promise<PluginVersionResult>;
@@ -302,20 +300,12 @@ const RudderClient: RudderClientWithStatics = {
     );
   },
 
-  async setAdvertisingId(advertisingId) {
-    await this.putAdvertisingId(advertisingId);
-  },
-
   async putAdvertisingId(advertisingId) {
     await callIfValid(
       isValidString(advertisingId) ? advertisingId : undefined,
       'advertisingId is Invalid, dropping putAdvertisingId call',
       () => nativePlugin.putAdvertisingId({ advertisingId }),
     );
-  },
-
-  async setAnonymousId(anonymousId) {
-    await this.putAnonymousId(anonymousId);
   },
 
   async putAnonymousId(anonymousId) {

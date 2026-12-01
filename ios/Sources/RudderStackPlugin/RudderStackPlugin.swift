@@ -15,9 +15,7 @@ public class RudderStackPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "reset", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "flush", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "putDeviceToken", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "setAdvertisingId", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "putAdvertisingId", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "setAnonymousId", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "putAnonymousId", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "optOut", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
@@ -160,10 +158,6 @@ public class RudderStackPlugin: CAPPlugin, CAPBridgedPlugin {
         call.resolve()
     }
 
-    @objc func setAdvertisingId(_ call: CAPPluginCall) {
-        putAdvertisingId(call)
-    }
-
     @objc func putAdvertisingId(_ call: CAPPluginCall) {
         guard let advertisingId = call.getString("advertisingId"), !advertisingId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             call.reject("advertisingId is required")
@@ -172,10 +166,6 @@ public class RudderStackPlugin: CAPPlugin, CAPBridgedPlugin {
 
         implementation.putAdvertisingId(advertisingId)
         call.resolve()
-    }
-
-    @objc func setAnonymousId(_ call: CAPPluginCall) {
-        putAnonymousId(call)
     }
 
     @objc func putAnonymousId(_ call: CAPPluginCall) {
