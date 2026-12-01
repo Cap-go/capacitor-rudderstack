@@ -1,6 +1,6 @@
 {
   "name": "@capgo/capacitor-rudderstack",
-  "version": "8.1.19",
+  "version": "9.0.0",
   "iosSdkVersion": "2.6.0",
   "androidSdkVersion": "1.27.2",
   "buildNumber": "1",
