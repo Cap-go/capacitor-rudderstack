@@ -154,19 +154,9 @@ export interface RudderStackPlugin {
   putDeviceToken(deviceToken: string): Promise<void>;
 
   /**
-   * @deprecated Use `putAdvertisingId` instead.
-   */
-  setAdvertisingId(advertisingId: string): Promise<void>;
-
-  /**
    * Sets a custom advertising id value.
    */
   putAdvertisingId(advertisingId: string): Promise<void>;
-
-  /**
-   * @deprecated Use `putAnonymousId` instead.
-   */
-  setAnonymousId(anonymousId: string): Promise<void>;
 
   /**
    * Sets a custom anonymous id value.

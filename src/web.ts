@@ -91,16 +91,8 @@ export class RudderStackWeb extends WebPlugin {
     void options.deviceToken;
   }
 
-  async setAdvertisingId(options: { advertisingId: string }): Promise<void> {
-    await this.putAdvertisingId(options);
-  }
-
   async putAdvertisingId(options: { advertisingId: string }): Promise<void> {
     void options.advertisingId;
-  }
-
-  async setAnonymousId(options: { anonymousId: string }): Promise<void> {
-    await this.putAnonymousId(options);
   }
 
   async putAnonymousId(options: { anonymousId: string }): Promise<void> {

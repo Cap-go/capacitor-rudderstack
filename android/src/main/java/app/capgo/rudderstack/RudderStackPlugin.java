@@ -147,11 +147,6 @@ public class RudderStackPlugin extends Plugin {
     }
 
     @PluginMethod
-    public void setAdvertisingId(final PluginCall call) {
-        putAdvertisingId(call);
-    }
-
-    @PluginMethod
     public void putAdvertisingId(final PluginCall call) {
         final String advertisingId = call.getString("advertisingId");
         if (advertisingId == null || advertisingId.trim().isEmpty()) {
@@ -161,11 +156,6 @@ public class RudderStackPlugin extends Plugin {
 
         implementation.putAdvertisingId(advertisingId);
         call.resolve();
-    }
-
-    @PluginMethod
-    public void setAnonymousId(final PluginCall call) {
-        putAnonymousId(call);
     }
 
     @PluginMethod

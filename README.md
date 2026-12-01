@@ -39,7 +39,7 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 
 Capacitor plugin for RudderStack analytics and event tracking.
 
-This package is a Capacitor port of [rudder-sdk-cordova](https://github.com/rudderlabs/rudder-sdk-cordova/tree/develop) with native Android and iOS bridges built for Capacitor 8.
+This package is a Capacitor port of [rudder-sdk-cordova](https://github.com/rudderlabs/rudder-sdk-cordova/tree/develop) with native Android and iOS bridges built for Capacitor 9.
 
 ## Documentation
 
@@ -49,11 +49,28 @@ The most complete doc is available here: https://capgo.app/docs/plugins/rudderst
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
-| v8.\*.\*       | v8.\*.\*                | ✅          |
+| v9.\*.\* | v9.\*.\* | ✅ |
+| v8.\*.\* | v8.\*.\* | On demand |
 | v7.\*.\*       | v7.\*.\*                | On demand   |
 | v6.\*.\*       | v6.\*.\*                | ❌          |
 
 > **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation. Only the latest major version is actively maintained.
+
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-rudderstack` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-rudderstack@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+APIs that were deprecated in v8 are removed in v9:
+
+- `setAdvertisingId()`: use `putAdvertisingId()`.
+- `setAnonymousId()`: use `putAnonymousId()`.
 
 ## Install
 
@@ -120,9 +137,7 @@ The API intentionally follows the Cordova plugin shape so existing Rudder Cordov
 * [`reset()`](#reset)
 * [`flush()`](#flush)
 * [`putDeviceToken(...)`](#putdevicetoken)
-* [`setAdvertisingId(...)`](#setadvertisingid)
 * [`putAdvertisingId(...)`](#putadvertisingid)
-* [`setAnonymousId(...)`](#setanonymousid)
 * [`putAnonymousId(...)`](#putanonymousid)
 * [`optOut(...)`](#optout)
 * [`getPluginVersion()`](#getpluginversion)
@@ -277,19 +292,6 @@ Sets the push token that RudderStack forwards to supported destinations.
 --------------------
 
 
-### setAdvertisingId(...)
-
-```typescript
-setAdvertisingId(advertisingId: string) => Promise<void>
-```
-
-| Param               | Type                |
-| ------------------- | ------------------- |
-| **`advertisingId`** | <code>string</code> |
-
---------------------
-
-
 ### putAdvertisingId(...)
 
 ```typescript
@@ -301,19 +303,6 @@ Sets a custom advertising id value.
 | Param               | Type                |
 | ------------------- | ------------------- |
 | **`advertisingId`** | <code>string</code> |
-
---------------------
-
-
-### setAnonymousId(...)
-
-```typescript
-setAnonymousId(anonymousId: string) => Promise<void>
-```
-
-| Param             | Type                |
-| ----------------- | ------------------- |
-| **`anonymousId`** | <code>string</code> |
 
 --------------------
 
